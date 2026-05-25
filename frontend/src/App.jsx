@@ -7,6 +7,7 @@ import ColumnSelector from './components/ColumnSelector.jsx'
 import Results from './components/Results.jsx'
 
 const STEPS = ['Upload Model', 'Upload Data', 'Configure', 'Results']
+const API_BASE = import.meta.env.VITE_API_BASE_URL || ''
 
 export default function App() {
   const [currentStep, setCurrentStep] = useState(0)
@@ -30,7 +31,7 @@ export default function App() {
       try {
         const form = new FormData()
         form.append('data_file', dataFile)
-        const res = await axios.post('/api/columns', form)
+        const res = await axios.post(`${API_BASE}/api/columns`, form)
         setColumns(res.data.columns || [])
         setPreview(res.data.preview || [])
         setTargetColumn((res.data.columns || [])[0] || '')
@@ -104,7 +105,7 @@ export default function App() {
         form.append('target_column', targetColumn)
       }
 
-      const res = await axios.post('/api/evaluate', form)
+      const res = await axios.post(`${API_BASE}/api/evaluate`, form)
 
       if (res.data.error) {
         setError(res.data.error)
